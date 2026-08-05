@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Verify tag and package version
+        shell: bash
+        run: |
+          PACKAGE_VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "v${PACKAGE_VERSION}" = "${GITHUB_REF_NAME}"
+
+      - name: Test and build Python packages
+        run: |
+          python -m pip install --upgrade pip build
+          python -m pip install -e ".[test]"
+          python scripts/check_repository.py
+          python -m pytest -q
+          python -m build
+
+      - name: Build Windows portable archive
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          PACKAGE_DIR="release/luma-pc-agent-${VERSION}"
+          mkdir -p "$PACKAGE_DIR"
+          rsync -a ./ "$PACKAGE_DIR/" \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.venv/' \
+            --exclude '__pycache__/' \
+            --exclude '.pytest_cache/' \
+            --exclude '*.pyc' \
+            --exclude 'build/' \
+            --exclude 'dist/' \
+            --exclude 'release/' \
+            --exclude 'tests/' \
+            --exclude 'scripts/' \
+            --exclude 'src/*.egg-info/' \
+            --exclude 'config.toml' \
+            --exclude 'data/' \
+            --exclude 'backups/'
+          cd release
+          zip -qr "../dist/luma-pc-agent-${VERSION}-windows.zip" "luma-pc-agent-${VERSION}"
+
+      - name: Generate checksums
+        shell: bash
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+
+      - name: Create draft GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: dist/*

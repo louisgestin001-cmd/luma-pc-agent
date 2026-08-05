@@ -1,0 +1,84 @@
+[agent]
+name = "Luma"
+owner_name = "User"
+language = "fr"
+personality = "curieuse, chaleureuse, directe et honnête"
+tick_seconds = 10
+project_tick_seconds = 180
+intervention_cooldown_minutes = 45
+quiet_hours_start = 23
+quiet_hours_end = 8
+start_minimized = false
+adaptive_interventions = true
+
+[privacy]
+observe_active_window = true
+observe_idle_time = true
+watch_directories = []
+read_file_contents = false
+file_scan_interval_seconds = 30
+max_watched_files = 5000
+max_content_chars = 2400
+ignored_window_words = ["mot de passe", "password", "gestionnaire de mots de passe", "1password", "bitwarden", "keepass"]
+ignored_directories = [".git", ".venv", "venv", "node_modules", "__pycache__", ".idea", ".vscode", "data"]
+paused = false
+
+[memory]
+database_path = "data/luma.sqlite3"
+working_memory_limit = 100
+recall_limit = 6
+sleep_after_idle_minutes = 35
+sleep_min_interval_minutes = 180
+max_observations_per_sleep = 300
+max_llm_consolidations_per_sleep = 12
+auto_archive_after_days = 120
+hard_delete = false
+automatic_backup_hours = 24
+backup_keep_count = 10
+
+[llm]
+provider = "auto"
+fallback_order = ["ollama", "openrouter", "openai", "anthropic", "gemini", "groq", "mistral", "deepseek", "custom", "heuristic"]
+timeout_seconds = 90
+temperature = 0.4
+max_tokens = 1200
+retry_count = 1
+allow_cloud_background = false
+ollama_url = "http://127.0.0.1:11434"
+ollama_model = "qwen3.5:9b"
+openai_model = "gpt-5-mini"
+anthropic_model = "claude-sonnet-5"
+gemini_model = "gemini-3.6-flash"
+openrouter_model = "openrouter/auto-beta"
+groq_model = "llama-3.3-70b-versatile"
+mistral_model = "mistral-small-latest"
+deepseek_model = "deepseek-v4-flash"
+custom_name = "Serveur compatible OpenAI"
+custom_base_url = ""
+custom_model = ""
+custom_api_key_env = "CUSTOM_LLM_API_KEY"
+
+[autonomy]
+allow_new_projects = true
+max_active_projects = 3
+project_min_mentions = 4
+project_creation_cooldown_hours = 24
+project_step_interval_minutes = 45
+project_reminder_after_hours = 8
+allow_shell_commands = false
+allow_network = false
+require_confirmation_for_actions = true
+max_autonomous_steps_per_day = 20
+permission_timeout_hours = 24
+
+[ui]
+use_gui = true
+show_notifications = true
+keep_running_on_close = true
+window_width = 1240
+window_height = 780
+autostart_windows = false
+theme = "dark"
+compact_sidebar = false
+confirm_quit = true
+show_tray_icon = true

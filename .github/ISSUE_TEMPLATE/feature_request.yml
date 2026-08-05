@@ -1,0 +1,28 @@
+name: Feature request
+about: Proposer une amélioration sûre et testable
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problème utilisateur
+      description: Quel problème concret cette fonction résout-elle ?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Confidentialité, permissions et risques
+      description: Quelles données ou capacités sont concernées ?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
