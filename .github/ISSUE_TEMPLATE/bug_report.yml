@@ -1,0 +1,46 @@
+name: Bug report
+about: Signaler un comportement reproductible
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Merci de retirer toute clé API, mémoire personnelle ou chemin sensible avant de publier.
+  - type: input
+    id: version
+    attributes:
+      label: Version de Luma
+      placeholder: 0.4.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environnement
+      placeholder: Windows 11, Python 3.12, Ollama 0.x
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: "1. Ouvrir…\n2. Cliquer…\n3. Observer…"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Résultat obtenu
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostic nettoyé
+      description: Colle uniquement les lignes utiles de diagnose_luma.py après relecture.
+      render: text

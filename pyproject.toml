@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luma-pc-agent"
+version = "0.4.0"
+description = "Privacy-first persistent desktop AI companion with durable memory, bounded autonomy, verified backups, and multi-provider LLM support."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Luma PC Agent contributors"}]
+keywords = ["ai-agent", "desktop-assistant", "local-ai", "ollama", "memory", "privacy", "tkinter"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: Microsoft :: Windows :: Windows 10",
+  "Operating System :: Microsoft :: Windows :: Windows 11",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Desktop Environment",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+rich = ["rich>=13.7"]
+notify = ["plyer>=2.1"]
+desktop = ["plyer>=2.1", "pystray>=0.19", "pillow>=10.0"]
+test = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "build>=1.2"]
+
+[project.scripts]
+luma = "luma_agent.app:main"
+luma-gui = "luma_agent.gui:main"
+luma-setup = "luma_agent.setup_wizard:main"
+luma-diagnose = "luma_agent.diagnostics:main"
+luma-demo = "luma_agent.demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+luma_agent = ["assets/*.png", "assets/*.ico"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

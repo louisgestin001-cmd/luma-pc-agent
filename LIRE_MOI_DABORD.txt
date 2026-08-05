@@ -1,0 +1,18 @@
+LUMA 0.4 — DÉMARRAGE EN 3 ÉTAPES
+
+1. Décompresse entièrement ce ZIP dans un dossier normal.
+2. Double-clique sur INSTALLER_LUMA.bat.
+3. Choisis Ollama ou colle une clé API, teste la connexion, puis enregistre.
+
+Le raccourci Luma ouvre l’interface complète avec le nouveau Centre Luma.
+Tu y trouveras le mode privé, les retours sur les interventions, les permissions ponctuelles,
+les diagnostics et les sauvegardes vérifiées.
+
+Raccourcis utiles :
+- Ctrl+K : discussion
+- Ctrl+, : réglages
+- Ctrl+Maj+P : pause/reprise de l’observation
+- F5 : actualiser
+
+Fermer la fenêtre laisse Luma fonctionner. Utilise « Quitter réellement » pour l’arrêter.
+En cas de panne, lance diagnostiquer_luma.bat.
