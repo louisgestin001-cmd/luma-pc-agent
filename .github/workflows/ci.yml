@@ -52,7 +52,7 @@ jobs:
           python -m pip install dist/*.whl
           cd /tmp
           python -c "import luma_agent; from luma_agent.resources import asset_path; assert asset_path('luma.png').exists(); print(luma_agent.__version__)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: python-package
           path: dist/*
